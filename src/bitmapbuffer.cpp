@@ -1677,14 +1677,14 @@ Bitmap * Bitmap::load(const char * path, int maxSize)
 #endif
       return result;
     }
-#if defined(LIBOPENUI_EXTERNAL_LOAD_JPG)
+#if defined(LIBOPENUI_EXTERNAL_LOAD_JPEG)
     else if (!strcmp(ext, ".jpg")) {
 #if !defined(SIMULATION)
       auto start = ticksNow();
 #endif
-      auto result = load_jpg(path, maxSize);
+      auto result = load_jpeg(path, maxSize);
 #if !defined(SIMULATION)
-      TRACE("load_jpg(%s) took %ldus", path, (ticksNow() - start) / SYSTEM_TICKS_1US);
+      TRACE("load_jpeg(%s) took %ldus", path, (ticksNow() - start) / SYSTEM_TICKS_1US);
 #endif
       return result;
     }
@@ -2014,7 +2014,7 @@ void * stb_realloc(void *ptr, unsigned int oldsz, unsigned int newsz)
 #undef __I
 
 #define STBI_ONLY_PNG
-#if !defined(LIBOPENUI_EXTERNAL_LOAD_JPG)
+#if !defined(LIBOPENUI_EXTERNAL_LOAD_JPEG)
 #define STBI_ONLY_JPEG
 #endif
 #define STBI_NO_STDIO
