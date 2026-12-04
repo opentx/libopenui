@@ -78,6 +78,14 @@ class MainWindow: public Window
     }
 #endif
 
+    // A full screen refresh draws in the other LCD buffer without copying the previous one into it:
+    // what no child covers must be painted, otherwise an old frame is displayed (e.g. a modal window
+    // closed before any other window exists)
+    void paint(BitmapBuffer * dc) override
+    {
+      dc->clear();
+    }
+
     void checkEvents() override;
 
     void invalidate()
