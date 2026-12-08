@@ -138,6 +138,9 @@ void MainWindow::run(bool trash)
 {
   auto start = ticksNow();
 
+#if defined(HARDWARE_TOUCH) && !defined(SIMULATION)
+  gt911DebugPoll();
+#endif
   checkEvents();
 
   if (trash) {

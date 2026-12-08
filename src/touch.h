@@ -19,6 +19,10 @@
 
 #pragma once
 
+#if !defined(SIMULATION)
+void gt911DebugPoll();
+#endif
+
 enum TouchEvent
 {
   TE_NONE,
