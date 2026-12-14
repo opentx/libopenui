@@ -1711,8 +1711,17 @@ Mask * Mask::load(const char * path, int maxSize)
     Mask * result = Mask::allocate(bitmap->width(), bitmap->height());
     if (result) {
       auto * q = result->getData();
+      bool alpha = bitmap->getFormat() == BMP_ARGB4444;
       for (const auto * p = bitmap->getData(); p < bitmap->getDataEnd(); p++) {
-        *q++ = (ALPHA_MAX - ((*p) >> 12)) << 4;
+        if (alpha) {
+          // 4 bits alpha expanded to 8 bits
+          *q++ = 255 - ((*p) >> 12) * 0x11;
+        }
+        else {
+          // grayscale: green has the most bits (6) in RGB565, expanded to 8 bits
+          uint8_t g = ((*p) >> 5) & 0x3F;
+          *q++ = 255 - ((g << 2) | (g >> 4));
+        }
       }
     }
     delete bitmap;
